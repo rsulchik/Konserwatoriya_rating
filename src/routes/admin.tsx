@@ -137,7 +137,13 @@ function Admin() {
         <PenaltiesTab awards={awards} setAwards={setAwards} limited={!isAdmin} />
       )}
 
+<<<<<<< HEAD
       {activeTab === "members" && isAdmin && <MembersTab awards={awards} />}
+=======
+      {activeTab === "members" && isAdmin && (
+        <MembersTab awards={awards} />
+      )}
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b
 
       {activeTab === "moderation" && isAdmin && (
         <section className="space-y-8">
@@ -1260,4 +1266,8 @@ function MembersTab({ awards }: { awards: PointAward[] }) {
     </section>
 
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b

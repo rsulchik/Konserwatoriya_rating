@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+<<<<<<< HEAD
 import { useState } from "react";
+=======
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b
 import { useScopedStudents } from "@/lib/students-store";
 import { usePointAwards, totalPoints } from "@/lib/point-awards";
 
@@ -22,11 +25,18 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { all } = useScopedStudents();
   const [awards] = usePointAwards();
+<<<<<<< HEAD
   const [topCount, setTopCount] = useState(5);
   const top = all
     .map((s) => ({ ...s, points: totalPoints(awards, s.id) }))
     .sort((a, b) => b.points - a.points)
     .slice(0, topCount);
+=======
+  const top = all
+    .map((s) => ({ ...s, points: totalPoints(awards, s.id) }))
+    .sort((a, b) => b.points - a.points)
+    .slice(0, 5);
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b
   return (
     <main className="mx-auto max-w-7xl space-y-20 px-6 py-12">
       <section className="grid items-end gap-12 lg:grid-cols-12">
@@ -77,6 +87,7 @@ function Index() {
       </section>
 
       <section className="space-y-6">
+<<<<<<< HEAD
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-display text-xl font-semibold">Iň ýokary reýting</h2>
           <div className="flex items-center gap-4">
@@ -100,6 +111,13 @@ function Index() {
               Hemmesini gör
             </Link>
           </div>
+=======
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-semibold">Iň ýokary reýting</h2>
+          <Link to="/reyting" className="text-sm font-medium text-brand">
+            Hemmesini gör
+          </Link>
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b
         </div>
         <div className="space-y-3">
           {top.map((s, i) => (
@@ -110,6 +128,7 @@ function Index() {
               <span className="w-8 font-display font-medium text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
+<<<<<<< HEAD
               {s.photo ? (
                 <img
                   src={s.photo}
@@ -121,6 +140,11 @@ function Index() {
                   {s.initials}
                 </div>
               )}
+=======
+              <div className="mx-4 grid size-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-sm font-semibold text-brand ring-1 ring-black/5">
+                {s.initials}
+              </div>
+>>>>>>> 68d0db7954a06718716733e8e3bf60c5fcb0a67b
               <div className="min-w-0 flex-1">
                 <h3 className="truncate text-sm font-semibold">{s.fullName}</h3>
                 <p className="truncate text-xs text-muted-foreground">
